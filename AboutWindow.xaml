@@ -1,0 +1,56 @@
+﻿<Window x:Class="WebPassword.Client.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WebPassword.Client"
+        mc:Ignorable="d"
+        Title="About WebPassword.Online.Client"
+        Height="260" Width="420"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False">
+    <Grid Margin="7">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" Margin="0,0,0,5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Image x:Name="AppLogoImage" 
+           Grid.Column="0"
+           Source="pack://application:,,,/z.png" 
+           Width="150" Height="72" 
+           Margin="0,0,14,0" 
+           VerticalAlignment="Center"
+           Stretch="UniformToFill"
+           RenderOptions.BitmapScalingMode="HighQuality"/>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0">
+                <TextBlock Text="WebPassword.Online.Client" FontSize="15" FontWeight="Bold" Foreground="#111111"/>
+                <TextBlock FontSize="13" FontWeight="Bold" Foreground="#111111" Margin="0,2,0,0">
+            Access anywhere. Anytime.<LineBreak/>Every key, always with you.
+                </TextBlock>
+                <TextBlock x:Name="VersionText" Text="Version 1.0.0" FontSize="13" Foreground="#555555" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Grid>
+        <StackPanel Grid.Row="1" VerticalAlignment="Center">
+            <TextBlock Text="Stateless Password Generator &amp; Dual-Slot AES-256-GCM Local Vault."
+                       TextWrapping="Wrap" Foreground="#333333" Margin="0,0,0,10"/>
+            <TextBlock Margin="0,0,0,6">
+                <Run Text="Official website: "/>
+                <Hyperlink NavigateUri="https://webpassword.online" RequestNavigate="Hyperlink_RequestNavigate">
+                    https://webpassword.online
+                </Hyperlink>
+            </TextBlock>
+            <TextBlock Text="© 2026 webpassword.online" FontSize="12" Foreground="#777777"/>
+        </StackPanel>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Copy info" Padding="12,5" Margin="0,0,8,0" Click="CopyInfoButton_Click"/>
+            <Button Content="Close" IsDefault="True" IsCancel="True" Padding="18,5" FontWeight="SemiBold" Click="CloseButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

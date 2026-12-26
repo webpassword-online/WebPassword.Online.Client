@@ -1,0 +1,23 @@
+# Visual Studio & .NET build artifacts
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# User settings & local sensitive data
+settings.json
+keys.txt.dpapi
+vaults_manifest.json
+*.bin
+*.wpx
+LocalVaults/
+Backups/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+aa/

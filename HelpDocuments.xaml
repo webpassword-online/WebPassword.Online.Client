@@ -1,0 +1,242 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        <!-- ENGLISH USER GUIDE -->
+    <FlowDocument x:Key="HelpDocEn" PagePadding="18" FontFamily="Segoe UI" FontSize="13.5" Foreground="#222222">
+        <Paragraph FontSize="20" FontWeight="Bold" Margin="0,0,0,4" Foreground="#111111">
+            WebPassword.Online.Client — User Guide
+        </Paragraph>
+        <Paragraph FontSize="13.5" Foreground="#555555" Margin="0,0,0,14">
+            Stateless password generator and dual-slot AES-256-GCM vault manager with Online and Local Offline modes.
+        </Paragraph>
+        <!-- CRITICAL DATA LOSS & ZERO-KNOWLEDGE WARNING -->
+        <BlockUIContainer Margin="0,0,0,14">
+            <Border Background="#FEF2F2" BorderBrush="#FCA5A5" BorderThickness="1" CornerRadius="6" Padding="12,10">
+                <StackPanel>
+                    <TextBlock Text="⚠️ IMPORTANT SECURITY &amp; BACKUP NOTICE (ZERO-KNOWLEDGE ARCHITECTURE)"
+                           FontWeight="Bold" FontSize="13" Foreground="#991B1B" Margin="0,0,0,6"/>
+                    <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="#7F1D1D" LineHeight="19">
+                    We do <Run FontWeight="Bold">NOT</Run> know, transmit, or store any of your passwords, coordinates, PINs, backup passphrases, or locally generated vaults on any server. If your local vault files or encrypted <Run FontFamily="Consolas">.wpx</Run> databases are lost, deleted, or corrupted—or if you forget your Offset, Local PIN, or Backup Passphrase—<Run FontWeight="Bold">we cannot recover your data under any circumstances</Run>.
+                    </TextBlock>
+                    <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="#7F1D1D" FontWeight="SemiBold" Margin="0,6,0,0" LineHeight="19">
+                    Immediately after generating local vaults, create multiple backup copies of the entire vault folder and your .wpx database files across separate secure media (e.g., encrypted USB drives).
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+        </BlockUIContainer>
+        <!-- 1. CORE CONCEPT -->
+        <Paragraph FontSize="15.5" FontWeight="SemiBold" Margin="0,8,0,6" Foreground="#111111">
+            1. Core Concept (Stateless &amp; Non-Linear Retrieval)
+        </Paragraph>
+        <Paragraph Margin="0,0,0,8">
+            WebPassword.Online does not store your passwords on a server or in plain form inside vault files. Instead, any password or 256-bit cryptographic key is deterministically derived on demand using a
+            <Bold>non-linear traversal algorithm</Bold> from four coordinates:
+        </Paragraph>
+        <List MarkerStyle="Disc" Margin="18,0,0,12">
+            <ListItem>
+                <Paragraph Margin="0,0,0,4">
+                    <Bold>Storage Vault (A–Z):</Bold> Identified by a visual memory anchor (
+                    <Bold>Animal</Bold> ,
+                    <Bold>Card</Bold> ,
+                    <Bold>Shape</Bold> ) or direct letter (
+                    <Bold>Storage Vaults</Bold> ). All vector graphics are embedded directly into the executable.
+                </Paragraph>
+            </ListItem>
+            <ListItem>
+                <Paragraph Margin="0,0,0,4">
+                    <Bold>Offset (pos):</Bold> Your secret starting coordinate inside the vault matrix (wrapping across file boundaries produces completely unique trajectories).
+                </Paragraph>
+            </ListItem>
+            <ListItem>
+                <Paragraph Margin="0,0,0,4">
+                    <Bold>Count (len):</Bold> Length of the extracted string (positive and negative values follow distinct non-linear paths).
+                </Paragraph>
+            </ListItem>
+            <ListItem>
+                <Paragraph Margin="0,0,0,0">
+                    <Bold>Exclude symbols:</Bold> Optional characters to filter out from the result.
+                </Paragraph>
+            </ListItem>
+        </List>
+
+        <!-- 2. VAULT MODES, USB STORAGE & LOCAL PIN -->
+        <Paragraph FontSize="15.5" FontWeight="SemiBold" Margin="0,8,0,6" Foreground="#111111">
+            2. Vault Modes, USB Portable Security &amp; Local PIN
+        </Paragraph>
+        <Paragraph Margin="0,0,0,8">
+            You can switch between two independent vault sources in the
+            <Bold>Settings</Bold> tab (the active mode is always shown at the top of the left sidebar):
+        </Paragraph>
+        <List MarkerStyle="Disc" Margin="18,0,0,12">
+            <ListItem>
+                <Paragraph Margin="0,0,0,4">
+                    <Bold>Online Vaults (Server API):</Bold> Fetches slices and 32-byte encryption keys over HTTPS without storing credentials on the server.
+                </Paragraph>
+            </ListItem>
+            <ListItem>
+                <Paragraph Margin="0,0,0,4">
+                    <Bold>Local Vaults (Offline Files):</Bold> Generates 26 ASCII vaults (
+                    <Run FontFamily="Consolas">A</Run> –
+                    <Run FontFamily="Consolas">Z</Run> ) and binary master key vault (
+                    <Run FontFamily="Consolas">secret_vault.key</Run> ) locally using hardware randomness, verified via SHA-256 hashes.
+                </Paragraph>
+            </ListItem> 
+            <ListItem>
+                <Paragraph Margin="0,0,0,4">
+                    <Bold>Unique Generation &amp; Critical Backup Warning:</Bold> Every generation creates completely new, unique vault files. Passwords or keys derived from a newly generated vault
+                    <Bold>will not match</Bold> those from a previous generation, even with identical coordinates. Always keep
+                    <Bold>multiple backup copies</Bold> of both your local vault folder (
+                    <Run FontFamily="Consolas">LocalVaults</Run> ) and your
+                    <Run FontFamily="Consolas">.wpx</Run> databases.
+                </Paragraph>
+            </ListItem>
+            <ListItem>
+                <Paragraph Margin="0,0,0,4">
+                    <Bold>Maximum Security with a USB Flash Drive:</Bold> For maximum physical security, store your local vaults folder on a removable
+                    <Bold>USB drive</Bold> that you always carry with you. Without the USB drive connected, no vault matrices remain on the host computer.
+                </Paragraph>
+            </ListItem>
+            <ListItem>
+                <Paragraph Margin="0,0,0,0">
+                    <Bold>Local PIN / Secret Word:</Bold> Available in Local mode at the top of the main window. It acts as an additional cryptographic salt (PBKDF2-SHA256) that alters the non-linear jump path inside local files. It is kept
+                    <Bold>strictly in RAM</Bold> and is never written to disk.
+                </Paragraph>
+            </ListItem>
+        </List>
+
+        <!-- 3. GET PASSWORD TAB -->
+        <Paragraph FontSize="15.5" FontWeight="SemiBold" Margin="0,8,0,6" Foreground="#111111">
+            3. Get Password Tab
+        </Paragraph>
+        <List MarkerStyle="Decimal" Margin="18,0,0,12">
+            <ListItem>
+                <Paragraph Margin="0,0,0,4">
+                    Select a group button on the left panel (
+                    <Bold>Storage Vaults</Bold> ,
+                    <Bold>Animals</Bold> ,
+                    <Bold>Cards</Bold> , or
+                    <Bold>Shapes</Bold> ) and click an item in the grid. A
+                    <Bold>green dot</Bold> in the top-right corner confirms that the vault's SHA-256 integrity status is
+                    <Bold>Ok</Bold> .
+                </Paragraph>
+            </ListItem>
+            <ListItem>
+                <Paragraph Margin="0,0,0,4">
+                    Enter
+                    <Bold>Offset (pos)</Bold> ,
+                    <Bold>Count (len)</Bold> , and optional
+                    <Bold>Exclude symbols</Bold> on the left sidebar.
+                </Paragraph>
+            </ListItem>
+            <ListItem>
+                <Paragraph Margin="0,0,0,0">
+                    Click
+                    <Bold>Get Password</Bold> to derive the string, then click
+                    <Bold>Copy Password</Bold> or
+                    <Bold>➕ Add to Vault</Bold> to save the coordinates (along with the
+                    <Bold>Source</Bold> tag:
+                    <Run FontFamily="Consolas">Online</Run> or
+                    <Run FontFamily="Consolas">Local</Run> ) to your database.
+                </Paragraph>
+            </ListItem>
+        </List>
+
+        <!-- 4. PASSWORD DATABASE (.WPX) -->
+        <Paragraph FontSize="15.5" FontWeight="SemiBold" Margin="0,8,0,6" Foreground="#111111">
+            4. Password Database (.wpx) &amp; Dual-Slot AES-256-GCM Encryption
+        </Paragraph>
+        <Paragraph Margin="0,0,0,8">
+            Your password table includes live search by Website/Login, quick actions on the left sidebar, and a right-click context menu (
+            <Bold>Open Website in Browser</Bold> with auto-copy password,
+            <Bold>Copy Password / Login / Website</Bold> ,
+            <Bold>Refresh Password</Bold> , and
+            <Bold>Delete Row</Bold> ). Only
+            <Bold>Website</Bold> and
+            <Bold>Login</Bold> are editable directly in the grid to protect coordinate integrity.
+        </Paragraph>
+        <Paragraph Margin="0,0,0,8">
+            Databases can be saved as plain
+            <Run FontFamily="Consolas">.json</Run> or encrypted
+            <Run FontFamily="Consolas">.wpx</Run> (AES-256-GCM) using a flexible two-slot architecture:
+        </Paragraph>
+        <List MarkerStyle="Disc" Margin="18,0,0,12">
+            <ListItem>
+                <Paragraph Margin="0,0,0,4">
+                    <Bold>Vault Key Slot (Offset):</Bold> Encrypts the random 256-bit Master Key of the database using a 32-byte key derived from
+                    <Run FontFamily="Consolas">secret_vault.key</Run> (Online or Local). In
+                    <Bold>Local Mode</Bold> , if a
+                    <Bold>Local PIN</Bold> was entered during encryption, the exact same
+                    <Bold>Local PIN</Bold> is required along with the
+                    <Bold>Offset</Bold> to unlock this slot. When opening a
+                    <Run FontFamily="Consolas">.wpx</Run> file, the client automatically checks the active source and falls back to the alternative source if needed. The Offset is never stored inside the
+                    <Run FontFamily="Consolas">.wpx</Run> file.
+                </Paragraph>
+            </ListItem>
+            <ListItem>
+                <Paragraph Margin="0,0,0,4">
+                    <Bold>Backup Passphrase Slot (Offline Emergency Recovery):</Bold> Encrypts the same Master Key using PBKDF2-SHA256 (200,000 iterations). By design, this slot is a
+                    <Bold>completely standalone recovery key</Bold> — it does
+                    <Bold>not</Bold> depend on the server, local vault files, or
+                    <Bold>Local PIN</Bold> . Even if your local vault files or Local PIN are lost, the Backup Passphrase alone will always decrypt the
+                    <Run FontFamily="Consolas">.wpx</Run> file on any device. You can encrypt a file with
+                    <Bold>both slots</Bold> ,
+                    <Bold>Offset only</Bold> , or
+                    <Bold>Backup Passphrase only</Bold> (leaving Offset empty).
+                </Paragraph>
+            </ListItem>
+            <ListItem>
+                <Paragraph Margin="0,0,0,0">
+                    <Bold>Change key / phrase:</Bold> Re-encrypts an open
+                    <Run FontFamily="Consolas">.wpx</Run> file with a new Master Key, a new Offset (plus current Local PIN, if in Local Mode), and/or a new Backup Passphrase.
+                </Paragraph>
+            </ListItem>
+        </List>
+
+        <!-- 5. SETTINGS & BACKUP -->
+        <Paragraph FontSize="15.5" FontWeight="SemiBold" Margin="0,8,0,6" Foreground="#111111">
+            5. Settings &amp; BackUp
+        </Paragraph>
+        <Paragraph Margin="0,0,0,0">
+            All settings are stored in
+            <Run FontFamily="Consolas">settings.json</Run> next to the executable file (portable single-folder design). In
+            <Bold>Settings</Bold> , you can configure default/backup directories, switch between
+            <Bold>Online</Bold> and
+            <Bold>Local</Bold> modes, choose the local vaults folder (e.g., on a USB drive), and generate offline local vaults. Clicking
+            <Bold>BackUp</Bold> creates a timestamped subfolder (
+            <Run FontFamily="Consolas">yyyy-MM-dd_HH-mm-ss</Run> ) inside your backup directory and copies all
+            <Run FontFamily="Consolas">.json</Run> and
+            <Run FontFamily="Consolas">.wpx</Run> vault files into it.
+        </Paragraph>
+        <!-- 6. SHARING PASSWORDS & VAULTS -->
+        <Paragraph FontSize="15.5" FontWeight="SemiBold" Margin="0,12,0,6" Foreground="#111111">
+            6. Sharing Passwords &amp; Encrypted Databases (.wpx)
+        </Paragraph>
+        <Paragraph Margin="0,0,0,8">
+            Because every local vault generation creates unique matrices, an encrypted
+            <Run FontFamily="Consolas">.wpx</Run> file created in
+            <Bold>Local Mode</Bold> cannot be decrypted on another computer unless you also physically copy your local vault folder (or unlock it via a shared
+            <Bold>Backup Passphrase</Bold> ). For convenient and secure sharing with family or teammates, use
+            <Bold>Online Mode</Bold> :
+        </Paragraph>
+        <List MarkerStyle="Disc" Margin="18,0,0,0">
+            <ListItem>
+                <Paragraph Margin="0,0,0,4">
+                    <Bold>Sharing a Single Password (Zero-Exposure):</Bold> Derive a password in
+                    <Bold>Online Mode</Bold> and share only its coordinates (e.g., send the vault icon name and
+                    <Bold>Count</Bold> via chat, and the
+                    <Bold>Offset</Bold> number via SMS or phone). The recipient enters those coordinates in their client and derives the exact same password—the password itself is never transmitted over the network.
+                </Paragraph>
+            </ListItem>
+            <ListItem>
+                <Paragraph Margin="0,0,0,0">
+                    <Bold>Sharing an Encrypted Database (.wpx):</Bold> Save your shared records into a
+                    <Run FontFamily="Consolas">.wpx</Run> file in
+                    <Bold>Online Mode</Bold> using a secret
+                    <Bold>Offset</Bold> . Send the
+                    <Run FontFamily="Consolas">.wpx</Run> file over any channel (email, messenger, cloud) and tell the recipient only the
+                    <Bold>Offset</Bold> number separately. They will be able to decrypt the file immediately using the shared online vault.
+                </Paragraph>
+            </ListItem>
+        </List>
+
+    </FlowDocument>
+</ResourceDictionary>
