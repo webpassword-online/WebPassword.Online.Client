@@ -31,6 +31,9 @@ We do **NOT** know, transmit, or store any of your passwords, coordinates, PINs,
   * Share entire encrypted `.wpx` databases with family or teammates and transmit only the `Offset` separately.
 * **Embedded Vector Graphics & Portable Design:**
   * All mnemonic visual anchors (**Storage Vaults**, **Animals**, **Playing Cards**, **Geometric Shapes**) are embedded directly into the executable. Configuration is saved locally in `settings.json` next to the binary.
+* **Composite Multi-Vault Passwords (`Copy +`):**
+  * Combine multiple independent slices (e.g., an **Online** slice + a **Local** USB slice) directly inside your clipboard using **Copy +** (`A[1000:16] + H[2000:16]`), with a 30-second clipboard auto-clear timer.
+  * **⚠️ Caution:** Never build chains longer than **2–3 parts**, and always record the exact sequence of coordinates (or save the parts as consecutive rows in your `.wpx` database)—**a forgotten sequence cannot be recovered**.
 
 ---
 

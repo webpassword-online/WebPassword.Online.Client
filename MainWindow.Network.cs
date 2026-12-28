@@ -168,11 +168,19 @@ namespace WebPassword.Client
         }
         private void CopyResultButton_Click(object sender, RoutedEventArgs e)
         {
-            if (!string.IsNullOrEmpty(ResultPasswordBox.Text))
-            {
-                Clipboard.SetText(ResultPasswordBox.Text);
-                StatusText.Text = "The Password has been copied to the clipboard.";
-            }
+            if (string.IsNullOrEmpty(ResultPasswordBox.Text)) return;
+            SetClipboardSingle(ResultPasswordBox.Text, GetGeneratorStepFormula());
+
+            //if (!string.IsNullOrEmpty(ResultPasswordBox.Text))
+            //{
+            //    Clipboard.SetText(ResultPasswordBox.Text);
+            //    StatusText.Text = "The Password has been copied to the clipboard.";
+            //}
+        }
+        private void CopyAppendButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrEmpty(ResultPasswordBox.Text)) return;
+            AppendToClipboard(ResultPasswordBox.Text, GetGeneratorStepFormula());
         }
     }
 }

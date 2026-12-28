@@ -1,0 +1,19 @@
+<svg viewBox="0 0 48 48"
+     aria-hidden="true"
+     xmlns="http://www.w3.org/2000/svg">
+    <rect x="1" y="1" width="46" height="46"
+          rx="13" fill="#102e51" stroke="#317db0" />
+    <circle cx="24" cy="24" r="15"
+fill="none" stroke="#77ddff"
+stroke-width="1.5" opacity=".8" />
+    <path d="M9 24h30M24 9c-9 8-9 22 0 30M24 9c9 8 9 22 0 30"
+          fill="none" stroke="#77ddff"
+          stroke-width="1.2" opacity=".65" />
+    <path d="M24 12c3.5 2.8 7 3.8 11 4.5v8c0 6-5.3 10.1-11 13-5.7-2.9-11-7-11-13v-8c4-.7 7.5-1.7 11-4.5Z"
+          fill="#0c2747" stroke="#b2efff"
+          stroke-width="1.8" />
+    <circle cx="24" cy="23" r="3.4"
+fill="#d5f7ff" />
+    <path d="m22.6 25 -1.2 5h5.2l-1.2-5Z"
+          fill="#d5f7ff" />
+</svg>

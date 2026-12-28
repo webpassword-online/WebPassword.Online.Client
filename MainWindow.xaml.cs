@@ -12,8 +12,10 @@ namespace WebPassword.Client
 {
     public partial class MainWindow : Window
     {
+        private CancellationTokenSource? _clipboardClearCts;
+        private string _clipboardChain = string.Empty;
+        private readonly List<string> _clipboardSteps = new();
         private static readonly JsonSerializerOptions CaseInsensitiveJsonOptions = new() { PropertyNameCaseInsensitive = true };
-
         private List<SvgTileItem> _allItems = new();
         private AppSettings _settings = new();
 
@@ -378,6 +380,144 @@ namespace WebPassword.Client
             LocalPinBox.Clear();
             LocalPinVisibleBox.Clear();
             StatusText.Text = "Local PIN cleared from memory.";
+        }
+        ///// <summary>
+        ///// Обычное копирование: перезаписывает буфер обмена и сбрасывает старую цепочку.
+        ///// </summary>
+        //private void SetClipboardSingle(string password, string stepFormula)
+        //{
+        //    if (string.IsNullOrEmpty(password)) return;
+
+        //    _clipboardChain = password;
+        //    _clipboardSteps.Clear();
+        //    _clipboardSteps.Add(stepFormula);
+
+        //    Clipboard.SetText(_clipboardChain);
+        //    StatusText.Text = $"Copied ({_clipboardChain.Length} chars). Recipe: {stepFormula}";
+        //}
+
+        /// <summary>
+        /// Добавление к предыдущему паролю в буфере (Copy +) с проверкой длины цепочки.
+        /// </summary>
+        //private void AppendToClipboard(string password, string stepFormula)
+        //{
+        //    if (string.IsNullOrEmpty(password)) return;
+
+        //    _clipboardChain += password;
+        //    _clipboardSteps.Add(stepFormula);
+
+        //    Clipboard.SetText(_clipboardChain);
+
+        //    string recipe = string.Join(" + ", _clipboardSteps);
+        //    int totalChars = _clipboardChain.Length;
+
+        //    if (_clipboardSteps.Count >= 3)
+        //    {
+        //        StatusText.Text = $"⚠️ WARNING ({_clipboardSteps.Count} parts, {totalChars} chars): {recipe}";
+        //        MessageBox.Show(
+        //            $"⚠️ Warning: {_clipboardSteps.Count} parts combined ({totalChars} characters total)!\n\n" +
+        //            $"Recipe: {recipe}\n\n" +
+        //            "Do not build chains longer than 2–3 parts! Record this exact order now—it cannot be recovered if forgotten.",
+        //            "Composite Password Warning",
+        //            MessageBoxButton.OK,
+        //            MessageBoxImage.Warning);
+        //    }
+        //    else
+        //    {
+        //        StatusText.Text = $"✅ Appended ({totalChars} chars total). Recipe: {recipe}";
+        //    }
+        //}
+        private string GetGeneratorStepFormula()
+        {
+            string vaultLetter = (SpritesGrid.SelectedItem as SvgTileItem)?.VaultName ?? "?";
+            string offset = OffsetBox.Text.Trim();
+            string count = CountBox.Text.Trim();
+            return $"{vaultLetter}[{offset}:{count}]";
+        }
+        /// <summary>
+        /// Запускает или перезапускает 30-секундный таймер автоочистки буфера обмена.
+        /// </summary>
+        private void RestartClipboardAutoClear(string expectedClipboardText)
+        {
+            _clipboardClearCts?.Cancel();
+            _clipboardClearCts?.Dispose();
+
+            var cts = new CancellationTokenSource();
+            _clipboardClearCts = cts;
+
+            _ = Task.Run(async () =>
+            {
+                try
+                {
+                    await Task.Delay(TimeSpan.FromSeconds(30), cts.Token);
+                    Dispatcher.Invoke(() =>
+                    {
+                        if (!cts.IsCancellationRequested &&
+                            Clipboard.ContainsText() &&
+                            Clipboard.GetText() == expectedClipboardText)
+                        {
+                            Clipboard.Clear();
+                            _clipboardChain = string.Empty;
+                            _clipboardSteps.Clear();
+                            StatusText.Text = "Clipboard cleared for security.";
+                        }
+                    });
+                }
+                catch (OperationCanceledException)
+                {
+                    // Таймер был отменён, так как пользователь скопировал новый пароль или нажал "Copy +"
+                }
+            });
+        }
+
+        /// <summary>
+        /// Обычное копирование: перезаписывает буфер обмена, сбрасывает цепочку и запускает 30-сек таймер.
+        /// </summary>
+        private void SetClipboardSingle(string password, string stepFormula)
+        {
+            if (string.IsNullOrEmpty(password)) return;
+
+            _clipboardChain = password;
+            _clipboardSteps.Clear();
+            _clipboardSteps.Add(stepFormula);
+
+            Clipboard.SetText(_clipboardChain);
+            RestartClipboardAutoClear(_clipboardChain);
+
+            StatusText.Text = $"Copied ({_clipboardChain.Length} chars). Recipe: {stepFormula}";
+        }
+
+        /// <summary>
+        /// Добавление к предыдущему паролю в буфере (Copy +) с перезапуском 30-сек таймера.
+        /// </summary>
+        private void AppendToClipboard(string password, string stepFormula)
+        {
+            if (string.IsNullOrEmpty(password)) return;
+
+            _clipboardChain += password;
+            _clipboardSteps.Add(stepFormula);
+
+            Clipboard.SetText(_clipboardChain);
+            RestartClipboardAutoClear(_clipboardChain);
+
+            string recipe = string.Join(" + ", _clipboardSteps);
+            int totalChars = _clipboardChain.Length;
+
+            if (_clipboardSteps.Count >= 3)
+            {
+                StatusText.Text = $"⚠️ WARNING ({_clipboardSteps.Count} parts, {totalChars} chars): {recipe}";
+                MessageBox.Show(
+                    $"⚠️ Warning: {_clipboardSteps.Count} parts combined ({totalChars} characters total)!\n\n" +
+                    $"Recipe: {recipe}\n\n" +
+                    "Do not build chains longer than 2–3 parts! Record this exact order now—it cannot be recovered if forgotten.",
+                    "Composite Password Warning",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+            }
+            else
+            {
+                StatusText.Text = $"✅ Appended ({totalChars} chars total). Recipe: {recipe}";
+            }
         }
     }
 }

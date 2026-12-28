@@ -683,7 +683,11 @@ namespace WebPassword.Client
             }
             try
             {
-                Clipboard.SetText(record.Password);
+                //Clipboard.SetText(record.Password);
+                // В существующем обработчике обычного копирования пароля строки:
+                string step = $"{record.FileName}[{record.Offset}:{record.Count}]";
+                SetClipboardSingle(record.Password, step);
+
                 StatusText.Text = string.IsNullOrWhiteSpace(record.Site)
                     ? "Password copied to clipboard."
                     : $"Password for «{record.Site}» copied to clipboard.";
@@ -710,6 +714,24 @@ namespace WebPassword.Client
             }
         }
 
+        // Новый обработчик для кнопки "Copy +" на второй вкладке и в контекстном меню:
+        private void CopyRowAppendButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (VaultDataGrid.SelectedItem is not PasswordRecord record)
+            {
+                MessageBox.Show("Please select a row in the table first.", "Copy +", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            if (string.IsNullOrEmpty(record.Password))
+            {
+                MessageBox.Show("Password is not derived yet. Click 'Refresh Password' first.", "Copy +", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            string step = $"{record.FileName}[{record.Offset}:{record.Count}]";
+            AppendToClipboard(record.Password, step);
+        }
         private void CopyRowLoginButton_Click(object sender, RoutedEventArgs e)
         {
             if (VaultDataGrid.SelectedItem is not PasswordRecord record)

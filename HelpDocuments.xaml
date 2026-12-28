@@ -139,7 +139,38 @@
                 </Paragraph>
             </ListItem>
         </List>
-
+        <!-- COMPOSITE PASSWORDS (COPY +) -->
+        <Paragraph FontSize="15.5" FontWeight="SemiBold" Margin="0,12,0,6" Foreground="#111111">
+            Composite Multi-Vault Passwords (Copy +)
+        </Paragraph>
+        <Paragraph Margin="0,0,0,8">
+            For maximum security on critical accounts, you can combine multiple independent password slices into a single composite password directly inside your clipboard using the
+            <Bold>Copy +</Bold> button:
+        </Paragraph>
+        <List MarkerStyle="Decimal" Margin="18,0,0,8">
+            <ListItem>
+                <Paragraph Margin="0,0,0,4">
+                    Derive your first slice (or select a row in your database) and click
+                    <Bold>Copy Password</Bold> . This starts a new clipboard chain and sets a 30-second auto-clear timer.
+                </Paragraph>
+            </ListItem>
+            <ListItem>
+                <Paragraph Margin="0,0,0,4">
+                    Derive a second slice from a different vault (e.g., combine an
+                    <Bold>Online</Bold> slice with a
+                    <Bold>Local</Bold> USB slice) and click
+                    <Bold>Copy +</Bold> . The new string is appended to the existing clipboard value, and the status bar displays the combined formula (e.g.,
+                    <Run FontFamily="Consolas">A[1000:16] + H[2000:16]</Run> ).
+                </Paragraph>
+            </ListItem>
+        </List>
+        <BlockUIContainer Margin="0,4,0,12">
+            <Border Background="#FEF2F2" BorderBrush="#FCA5A5" BorderThickness="1" CornerRadius="6" Padding="10,8">
+                <TextBlock TextWrapping="Wrap" FontSize="12.5" Foreground="#7F1D1D" LineHeight="18">
+                <Run FontWeight="Bold">⚠️ Caution:</Run> Never build a chain longer than <Run FontWeight="Bold">2–3 parts</Run>, and always record the exact sequence of coordinates (or store the parts as consecutive rows in your <Run FontFamily="Consolas">.wpx</Run> vault). Because nothing is stored on our servers, <Run FontWeight="Bold">a forgotten sequence cannot be recovered</Run>.
+                </TextBlock>
+            </Border>
+        </BlockUIContainer>
         <!-- 4. PASSWORD DATABASE (.WPX) -->
         <Paragraph FontSize="15.5" FontWeight="SemiBold" Margin="0,8,0,6" Foreground="#111111">
             4. Password Database (.wpx) &amp; Dual-Slot AES-256-GCM Encryption

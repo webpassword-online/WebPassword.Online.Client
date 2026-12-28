@@ -98,6 +98,9 @@
                                 <Button x:Name="CopyResultButton" Content="📋 Copy Password" Padding="10,7" Margin="0,0,0,6"
                                     HorizontalContentAlignment="Center" FontWeight="SemiBold"
                                     Click="CopyResultButton_Click"/>
+                                <Button x:Name="CopyAppendButton" Content="📋 Copy ➕" Click="CopyAppendButton_Click"
+                                    ToolTip="Append this password to the previously copied password in clipboard"
+                                    Margin="0,0,0,6" Padding="10,7" />
                                 <TextBox x:Name="ResultPasswordBox" Padding="6,6"
                              IsReadOnly="True" FontFamily="Consolas" FontSize="13" Background="White"
                              TextWrapping="Wrap"/>
@@ -203,6 +206,9 @@
                             HorizontalContentAlignment="Left" FontWeight="SemiBold" Click="OpenRowWebsiteMenuItem_Click"/>
                                 <Button x:Name="CopyRowPasswordButton" Content="📋 Copy Password" Padding="10,6" Margin="0,0,0,5"
                             HorizontalContentAlignment="Left" Click="CopyRowPasswordButton_Click"/>
+                                <Button x:Name="CopyRowAppendButton" Content="📋 Copy ➕" Click="CopyRowAppendButton_Click"
+                                    ToolTip="Append selected row's password to the previously copied password in clipboard"
+                                    Margin="0,0,0,5" Padding="10,6" />
                                 <Button x:Name="CopyRowLoginButton" Content="👤 Copy Login" Padding="10,6" Margin="0,0,0,5"
                             HorizontalContentAlignment="Left" Click="CopyRowLoginButton_Click"/>
                                 <Button x:Name="CopyRowSiteButton" Content="🌐 Copy Website" Padding="10,6" Margin="0,0,0,6"
@@ -252,6 +258,7 @@
                                     <MenuItem Header="🚀 Open Website in Browser" Click="OpenRowWebsiteMenuItem_Click"/>
                                     <Separator/>
                                     <MenuItem Header="📋 Copy Password" Click="CopyRowPasswordButton_Click"/>
+                                    <MenuItem Header="Copy ➕ (Append to Clipboard)" Click="CopyRowAppendButton_Click" />
                                     <MenuItem Header="🌐 Copy Website" Click="CopyRowSiteButton_Click"/>
                                     <MenuItem Header="👤 Copy Login" Click="CopyRowLoginButton_Click"/>
                                     <Separator/>
